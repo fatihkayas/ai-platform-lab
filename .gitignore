@@ -38,3 +38,29 @@ dist/
 # Operating System
 .DS_Store
 Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!example.tfvars
+*.tfplan
+crash.log
+crash.*.log
+terraform.rc
+.terraformrc
+
+# Kubernetes credentials
+kubeconfig
+kubeconfig.yaml
+kubeconfig.yml
+
+# Certificates and keystores
+*.p12
+*.pfx
+*.jks
+
+# Helm packaged charts
+*.tgz
