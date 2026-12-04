@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ai-deployer-custom
+  namespace: ai-dev
+  labels:
+    app.kubernetes.io/part-of: ai-platform-lab
+subjects:
+  - kind: ServiceAccount
+    name: ai-deployer
+    namespace: ai-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: deployment-manager
