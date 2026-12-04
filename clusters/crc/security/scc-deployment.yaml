@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scc-test
+  namespace: ai-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scc-test
+  template:
+    metadata:
+      labels:
+        app: scc-test
+    spec:
+      serviceAccountName: ai-deployer
+      containers:
+        - name: test
+          image: registry.access.redhat.com/ubi9/ubi-minimal
+          command: ["sleep", "3600"]
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
