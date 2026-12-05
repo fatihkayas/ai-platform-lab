@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ai-platform
+  namespace: openshift-gitops
+spec:
+  sourceRepos:
+    - https://github.com/fatihkayas/ai-platform-lab.git
+  destinations:
+    - namespace: ai-dev
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ConfigMap
+    - group: route.openshift.io
+      kind: Route
