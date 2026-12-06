@@ -81,3 +81,5 @@ The current phase focuses on architecture design and technical analysis. Live Nu
 ## Related Jira Epic
 
 KAN-23 – Nutanix Infrastructure Foundation
+
+- [Nutanix Core Components](./core-components.md)
