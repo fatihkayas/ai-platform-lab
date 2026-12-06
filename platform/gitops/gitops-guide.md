@@ -45,3 +45,18 @@ Review and approve the generated InstallPlan.
 
 ## Jira
 KAN-19 - Install OpenShift GitOps
+
+
+## AWS Cloud Infrastructure
+
+### AWS Network Architecture
+
+- [Architecture Diagram](docs/architecture/diagrams/aws-vpc-network.md)
+- [Technical Documentation](docs/aws/05-vpc-networking.md)
+- [Terraform Implementation](infrastructure/terraform/aws/)
+- [Reusable VPC Module](infrastructure/terraform/modules/vpc/)
+
+
+![AWS VPC Network Architecture](docs/architecture/diagrams/aws-vpc-network.svg)
+
+**Status:** Terraform Plan Validated
