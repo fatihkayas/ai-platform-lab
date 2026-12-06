@@ -1,0 +1,7 @@
+apiVersion: v1
+data:
+  test: argocd-pruning
+kind: ConfigMap
+metadata:
+  name: pruning-test
+  namespace: ai-dev
