@@ -19,17 +19,7 @@ Key capabilities:
 - Hybrid cloud integration
 
 ## 3. Architecture Components
-git add docs/nutanix/README.md
-git add docs/nutanix/nkp-architecture.md
 
-pre-commit run --all-files
-
-git add docs/nutanix/README.md
-git add docs/nutanix/nkp-architecture.md
-
-git diff --cached --check
-git diff --cached --stat
-git status -sb
 
 | Component | Responsibility |
 |---|---|

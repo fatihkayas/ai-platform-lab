@@ -195,3 +195,6 @@ Establish a documented enterprise infrastructure foundation that supports future
 - [KAN-26 – High Availability](./high-availability.md)
 - [KAN-27 – Networking and Storage](./networking-storage.md)
 - [KAN-28 – NKP Architecture](./nkp-architecture.md)
+- [KAN-29 – CSI Integration](./csi-integration.md)
+- [KAN-30 – Hybrid Cloud](./hybrid-cloud.md)
+- [KAN-31 – Disaster Recovery](./disaster-recovery.md)
