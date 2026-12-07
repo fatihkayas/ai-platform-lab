@@ -29,7 +29,7 @@ flowchart TD
 | pvc.yaml | Persistent storage request |
 | deployment.yaml | Secure storage validation workload |
 | kustomization.yaml | Declarative resource composition |
-| README.md | Architecture and operational documentation |
+| storage-validation.md | Architecture and operational documentation |
 
 ## 4. Storage Configuration
 
@@ -190,4 +190,4 @@ Future platform integrations may include Nutanix CSI and AWS EBS CSI.
 
 - Kubernetes Persistent Volumes: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
 - Kubernetes Storage Classes: https://kubernetes.io/docs/concepts/storage/storage-classes/
-- Project Roadmap: ../../../docs/ROADMAP.md
+- Project Roadmap: ../../../ROADMAP.md
