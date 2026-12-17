@@ -1,8 +1,8 @@
-# AI Platform Lab — Engineering Roadmap v4.1
+# AI Platform Lab — Engineering Roadmap v4.2
 
 > From a working data platform to an enterprise AI & data platform — built incrementally, validated before claimed.
 
-![Core](https://img.shields.io/badge/Core-16_weeks-2563eb) ![Advanced](https://img.shields.io/badge/Advanced-16_weeks-6d28d9) ![Status](https://img.shields.io/badge/Status-Draft-64748b)
+![Core](https://img.shields.io/badge/Core-16_weeks-2563eb) ![Advanced](https://img.shields.io/badge/Advanced-optional-6d28d9) ![Status](https://img.shields.io/badge/Status-Draft-64748b)
 
 [Project overview](README.md)
 
@@ -10,7 +10,7 @@
 
 | Attribute | Value |
 |---|---|
-| Version | 4.1 (draft) |
+| Version | 4.2 (draft) |
 | Updated | 2026-12-17 |
 | Author | Mehmet Fatih Yasar |
 | Supersedes | ROADMAP v3.0 (P00–P23) |
@@ -21,7 +21,7 @@
 
 ### What changed from v3.0
 
-- Preserve historical P00–P23 and add a 16-week core track plus a 16-week advanced specialization track.
+- Preserve historical P00–P23 (archived in `docs/roadmap/`) and add a 16-week core track. An optional advanced track follows only after the core track is complete.
 - Completed work P00–P02 and in-progress P03 are **preserved** with their Jira Epics.
 - A new **data engineering track** built around a real business data source: **Seiko Watch Store**.
 - **One primary stack.** Alternatives are compared in ADRs, not installed.
@@ -43,6 +43,7 @@
 | Done | Implemented and validated; evidence linked |
 | In progress | Work started; partial evidence exists |
 | Planned | Scheduled in the 16-week core track |
+| Optional | Advanced track; started only after the core track, one workstream at a time |
 | Later | Backlog; not scheduled; no implementation claim |
 
 ## 4. Business Use Case — Seiko Watch Store
@@ -104,9 +105,10 @@ v3.0 phases P04–P23 are merged into the core track below or moved to the Later
 |---|---|
 | Push existing Terraform VPC code | `infrastructure/terraform/aws/` exists; `terraform validate` passes in CI |
 | Fix broken README links | Every relative link resolves (link check in CI) |
-| Create `docs/adr/` | Preserve existing ADRs; verify numbering before creating new records |
+| Create `docs/adr/` | No ADRs exist at commit `2eb84f9`; start with the template, ADR-0001 and ADR-0002 |
 | Add "What works today" table to README | Each row links to evidence |
 | Review merged feature branches | Preserve branches and uncommitted work unless cleanup is explicitly approved |
+| Archive v3.0 documents | `git mv` current README/ROADMAP to `docs/roadmap/README-v3.0.md` and `docs/roadmap/ROADMAP-v3.0.md` in the same PR as v4.2, so README links resolve |
 
 ## 8. Core Track (16 Weeks)
 
@@ -286,14 +288,12 @@ Acceptance criteria: reproducible training with pinned data and code versions; c
 | Item | Origin |
 |---|---|
 | Nutanix hands-on, NKP, CSI | v3.0 P05, P06 |
-| Azure, AKS, AVS; ADF and Databricks | v3.0 P07 |
+| Azure AKS and AVS | v3.0 P07 |
 | Hybrid multi-cluster GitOps | v3.0 P08 |
 | Linux and Ansible | v3.0 P09 |
 | Keycloak, Vault, cert-manager | v3.0 P12, P13 |
 | Velero/OADP cluster backup | v3.0 P15 |
-| Optional extensions beyond advanced track | v4.1 |
-| Feast, DVC, KServe, GPU inference, vLLM | v3.0 P16–P19 |
-| LangGraph agents, MCP, LLMOps | v3.0 P18, P20 |
+| Feast, DVC, GPU inference, vLLM | v3.0 P16–P19 |
 | Backstage IDP | v3.0 P21 |
 | Chaos engineering, performance testing | v3.0 P22 |
 | Flink, NiFi, Redshift, Snowflake | ADR alternatives only |
@@ -305,14 +305,16 @@ Acceptance criteria: reproducible training with pinned data and code versions; c
 - Retrospective notes in Confluence
 - Definition of Done unchanged from v3.0
 
-## 12. Advanced Specialization Track (Weeks 17–32)
+## 12. Advanced Specialization Track (Optional, after Week 16)
 
-| Weeks | Workstream | Exit evidence |
+Rules: start only after Phase 5 exit criteria are met; run **one workstream at a time**; choose the order by target role. Azure/Delta Lake is a **comparison lab** for ADR-0009 and ADR-0010, not a second production stack.
+
+| Track | Workstream | Exit evidence |
 |---|---|---|
-| 17–20 | Azure Data Engineering: ADF, ADLS, Databricks, Delta Lake | Incremental pipeline, quality tests, cost report and AWS comparison ADR |
-| 21–24 | AI / LLM Engineering: RAG, pgvector, hybrid retrieval, Ollama | Versioned evaluation dataset, retrieval and answer quality report, injection tests, p95 latency |
-| 25–28 | Advanced MLOps and LLMOps: KServe, Langfuse, agents and MCP | Model rollback, trace-based debugging, restricted tool permissions and regression tests |
-| 29–32 | Enterprise integration: governance, lineage, hybrid GitOps, FinOps | Lineage demo, threat model, recovery drill and cost review |
+| A | Azure Data Engineering: ADF, ADLS, Databricks, Delta Lake | Incremental pipeline, quality tests, cost report and AWS comparison ADR |
+| B | AI / LLM Engineering: RAG, pgvector, hybrid retrieval, Ollama | Versioned evaluation dataset, retrieval and answer quality report, injection tests, p95 latency |
+| C | Advanced MLOps and LLMOps: KServe, Langfuse, agents and MCP | Model rollback, trace-based debugging, restricted tool permissions and regression tests |
+| D | Enterprise integration: governance, lineage, hybrid GitOps, FinOps | Lineage demo, threat model, recovery drill and cost review |
 
 These are planning estimates, not delivery commitments. Prioritize a working vertical slice before optional integrations.
 
@@ -325,8 +327,9 @@ These are planning estimates, not delivery commitments. Prioritize a working ver
 - Cloud: budget alerts are not spending caps. Estimate costs before apply, enforce tagging, use manual apply approval and verify cleanup.
 - NiFi: optional focused ingestion lab for REST/CSV, with backpressure, provenance and error routing; do not duplicate Debezium CDC.
 - Governance: add OpenLineage/OpenMetadata only after a stable pipeline; document ownership, contracts and synthetic-data policy.
-- Historical work: preserve the original v3.0 roadmap and ADRs in Git; verify all Jira and PR references during M0. Existing evidence claims in this draft are inherited from v4.0 and not independently verified.
-- Resolve duplicate or conflicting ADR IDs before approval. The local Iceberg catalog choice remains an explicit architecture decision.
+- Historical work: preserve the original v3.0 roadmap and ADRs in Git; verify all Jira and PR references during M0. Evidence in Section 6 was checked against repository commit `2eb84f9` (files and PRs exist); Jira and Confluence status still need verification.
+- The local Iceberg catalog choice (e.g. JDBC/PostgreSQL vs REST catalog) remains an explicit decision in ADR-0009.
+- Phase 4 heading keeps both options for traceability; Option A is the committed core choice.
 
 ## 14. Delivery gates and engineering evidence
 

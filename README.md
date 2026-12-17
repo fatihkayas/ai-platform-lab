@@ -2,7 +2,7 @@
 
 A hands-on laboratory for designing, implementing and operating scalable, secure and reliable enterprise data and AI platforms. This project extends existing OpenShift, GitOps, Nutanix and AWS work into Data Engineering, DataOps, MLOps and LLMOps.
 
-![Roadmap](https://img.shields.io/badge/Roadmap-v4.1-2563eb) ![Status](https://img.shields.io/badge/Status-In_development-64748b) ![Architecture](https://img.shields.io/badge/Architecture-Data%20%26%20AI-0f766e)
+![Roadmap](https://img.shields.io/badge/Roadmap-v4.2-2563eb) ![Status](https://img.shields.io/badge/Status-In_development-64748b) ![Architecture](https://img.shields.io/badge/Architecture-Data%20%26%20AI-0f766e)
 
 [Roadmap](ROADMAP.md) · [Architecture](#target-data-flow) · [Engineering workflow](#engineering-workflow)
 
@@ -23,15 +23,25 @@ Use the separate Seiko Watch Store application as a source of schema and event c
 | Platform | OpenShift, Kubernetes, Helm, Argo CD, Terraform | Azure, Nutanix, Bicep, Ansible |
 | Operations | CI/CD, Prometheus, Grafana, OpenTelemetry | Governance, FinOps, IDP |
 
-## Implementation status (pending M0 evidence review)
+## What works today
 
-| Workstream | Status |
-|---|---|
-| Repository governance | Previously implemented; review pending |
-| OpenShift, RBAC, SCC, networking, storage and GitOps | Previously validated; evidence review pending |
-| Nutanix | Design and documentation |
-| AWS infrastructure | In progress; Terraform evidence pending |
-| Data Engineering, MLOps, AI/LLMOps | Planned |
+Every row links to evidence in this repository.
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Repository guardrails: pre-commit, Gitleaks (tree and history), CI on every PR | Done | [`.pre-commit-config.yaml`](.pre-commit-config.yaml), [`ci.yaml`](.github/workflows/ci.yaml) |
+| OpenShift RBAC: namespace-scoped ServiceAccount, Role, RoleBinding | Done (CRC) | [`clusters/crc/rbac/`](clusters/crc/rbac/) |
+| Restricted SCC, non-root workloads | Done (CRC) | [`clusters/crc/security/`](clusters/crc/security/) |
+| Routes with TLS, default-deny NetworkPolicy | Done (CRC) | [`clusters/crc/networking/`](clusters/crc/networking/) |
+| Persistent storage (PVC) with validation | Done (CRC) | [`clusters/crc/storage/`](clusters/crc/storage/) |
+| OpenShift GitOps (Argo CD): app deployment, self-heal, pruning | Done (CRC) | [`platform/gitops/`](platform/gitops/), [`apps/gitops-demo/`](apps/gitops-demo/) |
+| Backup and restore validation, troubleshooting log | Done (CRC) | [`backup-validation.md`](clusters/crc/backup/backup-validation.md), [`troubleshooting-guide.md`](clusters/crc/troubleshooting/troubleshooting-guide.md) |
+| Nutanix HCI, HA, networking, NKP, CSI, DR architecture | Design only | [`docs/nutanix/`](docs/nutanix/) |
+| OpenShift Developer Sandbox migration | In progress | Assessment only |
+| AWS VPC with Terraform | In progress | Code to be added in M0 |
+| Data Engineering, MLOps, AI/LLMOps | Planned | [ROADMAP.md](ROADMAP.md) |
+
+CRC = local OpenShift (CodeReady Containers). Hands-on Nutanix infrastructure has not been operated in this lab.
 
 ## Target data flow
 
@@ -52,6 +62,17 @@ flowchart LR
   class G cloud;
   class M,R ai;
 ```
+
+## Quick start
+
+```bash
+git clone https://github.com/fatihkayas/ai-platform-lab.git
+cd ai-platform-lab
+pip install pre-commit && pre-commit install
+pre-commit run --all-files
+```
+
+OpenShift manifests are applied per folder, for example `oc apply -k clusters/crc/rbac/`. The data platform stack (`make up`) is introduced in Roadmap Phase 1.
 
 ## Engineering workflow
 
@@ -74,7 +95,9 @@ English documentation, Jira stories, ADRs, pull requests, automated tests, secur
 ```mermaid
 flowchart LR
  M0[Evidence review] --> B[Batch MVP] --> C[CDC and lakehouse] --> A[AWS analytics] --> M[MLOps] --> S[Production readiness]
- S --> Z[Azure data] --> L[LLM engineering] --> E[Enterprise integration]
+ S -.optional.-> Z[Azure data]
+ S -.optional.-> L[LLM engineering]
+ S -.optional.-> E[Enterprise integration]
  classDef core fill:#1d4ed8,color:#fff,stroke:#93c5fd;
  classDef advanced fill:#6d28d9,color:#fff,stroke:#c4b5fd;
  class M0,B,C,A,M,S core;
@@ -91,7 +114,9 @@ Mehmet Fatih Yasar — DevOps / Platform Engineer, IT Consultant.
 
 | Document | Description |
 |---|---|
-| [Current Roadmap v4.1](ROADMAP.md) | Enterprise Data, AI and Platform Engineering |
+| [Current Roadmap v4.2](ROADMAP.md) | Enterprise Data, AI and Platform Engineering |
+| [Nutanix architecture](docs/nutanix/) | HCI, HA, networking, NKP, CSI and DR design |
+| [Architecture diagrams](docs/architecture/diagrams/diagram-index.md) | Hybrid cloud diagrams |
 | [Historical Roadmap v3.0](docs/roadmap/ROADMAP-v3.0.md) | Original P00-P23 engineering phases |
 | [Historical README v3.0](docs/roadmap/README-v3.0.md) | Previous architecture and technical documentation |
 
