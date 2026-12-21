@@ -1,0 +1,3 @@
+bucket = "ai-platform-lab-tfstate-576418249619-us-east-1"
+key    = "environments/dev/terraform.tfstate"
+region = "us-east-1"
